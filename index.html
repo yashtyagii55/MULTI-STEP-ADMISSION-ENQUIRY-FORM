@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admission Enquiry | Lakeview Tutorials</title>
+  <meta name="description" content="Admission enquiry form for Lakeview Tutorials.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <main class="page">
+    <div class="card" id="card">
+
+      <!-- ============ Header: brand, title, progress ============ -->
+      <header class="card-header" id="formHeader">
+        <!-- Wordmark built with HTML + CSS only -->
+        <div class="brand" aria-label="Lakeview Tutorials">
+          <span class="brand-mark" aria-hidden="true">
+            <span class="brand-wave"></span>
+          </span>
+          <span class="brand-text">
+            <span class="brand-name">Lakeview</span>
+            <span class="brand-sub">Tutorials</span>
+          </span>
+        </div>
+
+        <h1>Admission Enquiry</h1>
+        <p class="lead">Share a few details in three short steps and our admissions team will get in touch with you.</p>
+
+        <nav aria-label="Form progress">
+          <p class="step-counter" id="stepCounter" aria-live="polite">Step 1 of 3</p>
+          <ol class="progress" id="progress">
+            <li class="progress-item is-current" data-step="1" aria-current="step">
+              <span class="dot" aria-hidden="true">1</span>
+              <span class="progress-label">Student</span>
+            </li>
+            <li class="progress-item" data-step="2">
+              <span class="dot" aria-hidden="true">2</span>
+              <span class="progress-label">Preferences</span>
+            </li>
+            <li class="progress-item" data-step="3">
+              <span class="dot" aria-hidden="true">3</span>
+              <span class="progress-label">Parent</span>
+            </li>
+          </ol>
+        </nav>
+      </header>
+
+      <!-- ============ The form (never rebuilt, only shown/hidden) ============ -->
+      <form id="enquiryForm" novalidate>
+
+        <!-- ---------- STEP 1: About the student ---------- -->
+        <div class="step is-active" id="step1" data-step="1" aria-labelledby="step1-title">
+          <h2 id="step1-title" class="step-title" tabindex="-1">About the student</h2>
+          <p class="step-help">Tell us a little about the student interested in joining Lakeview Tutorials.</p>
+
+          <div class="field">
+            <label for="studentName">Student Full Name <span class="req" aria-hidden="true">*</span></label>
+            <input type="text" id="studentName" name="studentName" placeholder="e.g. Aarav Sharma"
+                   autocomplete="off" required aria-describedby="studentName-error">
+            <span class="error" id="studentName-error" aria-live="polite"></span>
+          </div>
+
+          <div class="field">
+            <label for="studentClass">Class Going Into <span class="req" aria-hidden="true">*</span></label>
+            <select id="studentClass" name="studentClass" required aria-describedby="studentClass-error">
+              <option value="" selected>Select a class</option>
+              <option value="Class 6">Class 6</option>
+              <option value="Class 7">Class 7</option>
+              <option value="Class 8">Class 8</option>
+              <option value="Class 9">Class 9</option>
+              <option value="Class 10">Class 10</option>
+              <option value="Class 11">Class 11</option>
+              <option value="Class 12">Class 12</option>
+            </select>
+            <span class="error" id="studentClass-error" aria-live="polite"></span>
+          </div>
+
+          <div class="field">
+            <label for="schoolName">School Name <span class="req" aria-hidden="true">*</span></label>
+            <input type="text" id="schoolName" name="schoolName" placeholder="e.g. Delhi Public School"
+                   autocomplete="off" required aria-describedby="schoolName-error">
+            <span class="error" id="schoolName-error" aria-live="polite"></span>
+          </div>
+
+          <div class="actions actions-end">
+            <button type="button" class="btn btn-primary" data-action="next">Next</button>
+          </div>
+        </div>
+
+        <!-- ---------- STEP 2: Learning preferences ---------- -->
+        <div class="step" id="step2" data-step="2" aria-labelledby="step2-title">
+          <h2 id="step2-title" class="step-title" tabindex="-1">What are you looking for?</h2>
+          <p class="step-help">Help us understand the student's learning requirements.</p>
+
+          <fieldset class="field group" id="subjects" aria-describedby="subjects-error">
+            <legend>Subjects <span class="req" aria-hidden="true">*</span> <span class="hint">(choose one or more)</span></legend>
+            <div class="chips">
+              <label class="chip" for="subj-maths">
+                <input type="checkbox" id="subj-maths" name="subjects" value="Mathematics">
+                <span>Mathematics</span>
+              </label>
+              <label class="chip" for="subj-science">
+                <input type="checkbox" id="subj-science" name="subjects" value="Science">
+                <span>Science</span>
+              </label>
+              <label class="chip" for="subj-english">
+                <input type="checkbox" id="subj-english" name="subjects" value="English">
+                <span>English</span>
+              </label>
+              <label class="chip" for="subj-physics">
+                <input type="checkbox" id="subj-physics" name="subjects" value="Physics">
+                <span>Physics</span>
+              </label>
+              <label class="chip" for="subj-chemistry">
+                <input type="checkbox" id="subj-chemistry" name="subjects" value="Chemistry">
+                <span>Chemistry</span>
+              </label>
+              <label class="chip" for="subj-biology">
+                <input type="checkbox" id="subj-biology" name="subjects" value="Biology">
+                <span>Biology</span>
+              </label>
+              <label class="chip" for="subj-other">
+                <input type="checkbox" id="subj-other" name="subjects" value="Other">
+                <span>Other</span>
+              </label>
+            </div>
+            <span class="error" id="subjects-error" aria-live="polite"></span>
+          </fieldset>
+
+          <fieldset class="field group" id="timing" aria-describedby="timing-error">
+            <legend>Preferred Batch Timing <span class="req" aria-hidden="true">*</span></legend>
+            <div class="cards">
+              <label class="option-card" for="timing-morning">
+                <input type="radio" id="timing-morning" name="timing" value="Morning">
+                <span class="option-title">Morning</span>
+              </label>
+              <label class="option-card" for="timing-evening">
+                <input type="radio" id="timing-evening" name="timing" value="Evening">
+                <span class="option-title">Evening</span>
+              </label>
+            </div>
+            <span class="error" id="timing-error" aria-live="polite"></span>
+          </fieldset>
+
+          <div class="field">
+            <label for="referral">How Did You Hear About Us? <span class="req" aria-hidden="true">*</span></label>
+            <select id="referral" name="referral" required aria-describedby="referral-error">
+              <option value="" selected>Select an option</option>
+              <option value="Friends or Family">Friends or Family</option>
+              <option value="Social Media">Social Media</option>
+              <option value="Google Search">Google Search</option>
+              <option value="School Referral">School Referral</option>
+              <option value="Advertisement">Advertisement</option>
+              <option value="Other">Other</option>
+            </select>
+            <span class="error" id="referral-error" aria-live="polite"></span>
+          </div>
+
+          <div class="actions">
+            <button type="button" class="btn btn-secondary" data-action="back">Back</button>
+            <button type="button" class="btn btn-primary" data-action="next">Next</button>
+          </div>
+        </div>
+
+        <!-- ---------- STEP 3: Parent contact + review ---------- -->
+        <div class="step" id="step3" data-step="3" aria-labelledby="step3-title">
+          <h2 id="step3-title" class="step-title" tabindex="-1">Parent or guardian details</h2>
+          <p class="step-help">Enter your contact information so our team can get back to you.</p>
+
+          <div class="field">
+            <label for="parentName">Parent/Guardian Full Name <span class="req" aria-hidden="true">*</span></label>
+            <input type="text" id="parentName" name="parentName" placeholder="e.g. Priya Sharma"
+                   autocomplete="name" required aria-describedby="parentName-error">
+            <span class="error" id="parentName-error" aria-live="polite"></span>
+          </div>
+
+          <div class="field">
+            <label for="mobile">Mobile Number <span class="req" aria-hidden="true">*</span></label>
+            <input type="tel" id="mobile" name="mobile" placeholder="10-digit mobile number"
+                   inputmode="numeric" autocomplete="tel-national" maxlength="16" required
+                   aria-describedby="mobile-error">
+            <span class="error" id="mobile-error" aria-live="polite"></span>
+          </div>
+
+          <div class="field">
+            <label for="email">Email Address <span class="req" aria-hidden="true">*</span></label>
+            <input type="email" id="email" name="email" placeholder="name@example.com"
+                   autocomplete="email" required aria-describedby="email-error">
+            <span class="error" id="email-error" aria-live="polite"></span>
+          </div>
+
+          <!-- Review block: rebuilt from live input values by updateReview() -->
+          <section class="review" aria-labelledby="review-title">
+            <h3 id="review-title">Review your enquiry</h3>
+            <p class="review-note">Please check everything below before submitting.</p>
+
+            <div class="review-group">
+              <div class="review-group-head">
+                <h4>Student Information</h4>
+                <button type="button" class="link-btn" data-goto="1">Edit</button>
+              </div>
+              <dl>
+                <div class="review-row"><dt>Student name</dt><dd id="rv-studentName"></dd></div>
+                <div class="review-row"><dt>Class</dt><dd id="rv-studentClass"></dd></div>
+                <div class="review-row"><dt>School</dt><dd id="rv-schoolName"></dd></div>
+              </dl>
+            </div>
+
+            <div class="review-group">
+              <div class="review-group-head">
+                <h4>Learning Preferences</h4>
+                <button type="button" class="link-btn" data-goto="2">Edit</button>
+              </div>
+              <dl>
+                <div class="review-row"><dt>Subjects</dt><dd id="rv-subjects"></dd></div>
+                <div class="review-row"><dt>Batch timing</dt><dd id="rv-timing"></dd></div>
+                <div class="review-row"><dt>Heard about us via</dt><dd id="rv-referral"></dd></div>
+              </dl>
+            </div>
+
+            <div class="review-group">
+              <div class="review-group-head">
+                <h4>Parent Contact Information</h4>
+              </div>
+              <dl>
+                <div class="review-row"><dt>Parent name</dt><dd id="rv-parentName"></dd></div>
+                <div class="review-row"><dt>Mobile number</dt><dd id="rv-mobile"></dd></div>
+                <div class="review-row"><dt>Email address</dt><dd id="rv-email"></dd></div>
+              </dl>
+            </div>
+          </section>
+
+          <div class="actions">
+            <button type="button" class="btn btn-secondary" data-action="back">Back</button>
+            <button type="submit" class="btn btn-primary" id="submitBtn">Submit Enquiry</button>
+          </div>
+        </div>
+
+      </form>
+
+      <!-- ============ Confirmation screen (hidden until valid submit) ============ -->
+      <section class="confirmation" id="confirmation" aria-labelledby="confirm-title" hidden>
+        <div class="check" aria-hidden="true"><span class="check-mark"></span></div>
+        <h2 id="confirm-title" tabindex="-1">Thank you for choosing Lakeview Tutorials!</h2>
+        <p class="confirm-lead">Your admission enquiry has been recorded successfully.</p>
+
+        <dl class="confirm-summary">
+          <div class="review-row"><dt>Parent/Guardian</dt><dd id="cf-parent"></dd></div>
+          <div class="review-row"><dt>Student</dt><dd id="cf-student"></dd></div>
+          <div class="review-row"><dt>Class</dt><dd id="cf-class"></dd></div>
+        </dl>
+
+        <div class="next-steps">
+          <h3>What happens next?</h3>
+          <p>Our admissions team will review your enquiry and contact you using the mobile number or email address you provided.</p>
+          <p>You can expect a callback from the Lakeview Tutorials admissions team.</p>
+        </div>
+
+        <button type="button" class="btn btn-primary" id="newEnquiry">Start a new enquiry</button>
+      </section>
+
+    </div>
+    <p class="footnote">&copy; Lakeview Tutorials. This is a demonstration form &mdash; no data is sent anywhere.</p>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
